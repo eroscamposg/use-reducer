@@ -10,9 +10,11 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write \"src/**/*.{js,jsx,css}\" .",
     "format:check": "prettier --check \"src/**/*.{js,jsx,css}\" .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "server": "json-server --watch data/questions.json --port 8000"
   },
   "dependencies": {
+    "json-server": "^0.17.4",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
