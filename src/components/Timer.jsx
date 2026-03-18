@@ -1,12 +1,15 @@
 import { useEffect } from 'react';
+import { useQuiz } from '../contexts/QuizContext';
 
-function Timer({ dispatch, secondsRemaining }) {
+function Timer() {
+  const { secondsRemaining, dispatch } = useQuiz();
+
   const minutes = Math.floor(secondsRemaining / 60);
   const seconds = secondsRemaining % 60;
 
   useEffect(() => {
     const intervalId = setInterval(() => {
-      dispatch({ type: 'tick' });
+      dispatch({ type: 'quizzes/tick' });
     }, 1000);
 
     return () => clearInterval(intervalId);

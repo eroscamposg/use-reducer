@@ -1,4 +1,8 @@
-function Progress({ index, numQuestions, points, maxPoints, answer }) {
+import { useQuiz } from '../contexts/QuizContext';
+
+function Progress() {
+  const { numQuestions, index, answer, points, maxPoints } = useQuiz();
+
   return (
     <header className="progress">
       <progress

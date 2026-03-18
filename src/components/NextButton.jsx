@@ -1,11 +1,15 @@
-function NextButton({ dispatch, answer, index, numQuestions }) {
+import { useQuiz } from '../contexts/QuizContext';
+
+function NextButton() {
+  const { answer, index, numQuestions, dispatch } = useQuiz();
+
   if (answer === null) return null;
 
   if (index < numQuestions - 1)
     return (
       <button
         className="btn btn-ui"
-        onClick={() => dispatch({ type: 'nextQuestion' })}
+        onClick={() => dispatch({ type: 'quizzes/nextQuestion' })}
       >
         Next
       </button>
@@ -14,7 +18,7 @@ function NextButton({ dispatch, answer, index, numQuestions }) {
     return (
       <button
         className="btn btn-ui"
-        onClick={() => dispatch({ type: 'finish' })}
+        onClick={() => dispatch({ type: 'quizzes/finish' })}
       >
         Finish
       </button>

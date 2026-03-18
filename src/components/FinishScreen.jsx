@@ -1,9 +1,8 @@
-export default function FinishScreen({
-  points,
-  maxPoints,
-  highscore,
-  dispatch,
-}) {
+import { useQuiz } from '../contexts/QuizContext';
+
+export default function FinishScreen() {
+  const { points, maxPoints, highscore, dispatch } = useQuiz();
+
   const percentage = (points / maxPoints) * 100;
 
   let emoji;
@@ -22,7 +21,7 @@ export default function FinishScreen({
       <p className="highscore">(Highscore: {highscore} points)</p>
       <button
         className="btn btn-ui"
-        onClick={() => dispatch({ type: 'restart' })}
+        onClick={() => dispatch({ type: 'quizzes/restart' })}
       >
         Restart Quiz
       </button>
